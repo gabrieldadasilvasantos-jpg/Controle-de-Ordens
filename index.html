@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Controle OS Terminal</title>
+<style>
+body {
+  font-family: Arial;
+  background: #f4f6f9;
+  padding: 20px;
+}
+
+h1 {
+  text-align: center;
+}
+
+.menu {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+button {
+  padding: 10px 20px;
+  margin: 5px;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.tabela-container {
+  display: none;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+}
+
+th, td {
+  padding: 8px;
+  border: 1px solid #ddd;
+  text-align: center;
+}
+
+select {
+  padding: 5px;
+  font-weight: bold;
+}
+
+.concluido { background: #b6f7b6; }
+.andamento { background: #fff3a3; }
+.naoiniciado { background: #ffb3b3; }
+
+.voltar {
+  margin-top: 10px;
+}
+</style>
+</head>
+<body>
+
+<h1>Controle OS Terminal</h1>
+
+<div class="menu">
+  <button onclick="mostrarTabela('joao')">Minhas Ordens</button>
+  <button onclick="mostrarTabela('parceiro')">Ordens do Parceiro</button>
+</div>
+
+<div id="joao" class="tabela-container">
+  <table>
+    <tr>
+      <th>Ordem</th>
+      <th>Descrição</th>
+      <th>Status</th>
+      <th>Observação</th>
+    </tr>
+    <tr>
+      <td>001</td>
+      <td>Troca de válvula</td>
+      <td>
+        <select onchange="mudarCor(this)">
+          <option>Não iniciado</option>
+          <option>Em andamento</option>
+          <option>Concluído</option>
+        </select>
+      </td>
+      <td contenteditable="true"></td>
+    </tr>
+  </table>
+  <button class="voltar" onclick="voltar()">Voltar</button>
+</div>
+
+<div id="parceiro" class="tabela-container">
+  <table>
+    <tr>
+      <th>Ordem</th>
+      <th>Descrição</th>
+      <th>Status</th>
+      <th>Observação</th>
+    </tr>
+    <tr>
+      <td>002</td>
+      <td>Manutenção bomba</td>
+      <td>
+        <select onchange="mudarCor(this)">
+          <option>Não iniciado</option>
+          <option>Em andamento</option>
+          <option>Concluído</option>
+        </select>
+      </td>
+      <td contenteditable="true"></td>
+    </tr>
+  </table>
+  <button class="voltar" onclick="voltar()">Voltar</button>
+</div>
+
+<script>
+function mostrarTabela(id) {
+  document.querySelector('.menu').style.display = "none";
+  document.getElementById(id).style.display = "block";
+}
+
+function voltar() {
+  document.querySelectorAll('.tabela-container').forEach(div => div.style.display = "none");
+  document.querySelector('.menu').style.display = "block";
+}
+
+function mudarCor(select) {
+  let row = select.parentElement.parentElement;
+  row.classList.remove("concluido","andamento","naoiniciado");
+
+  if(select.value === "Concluído") {
+    row.classList.add("concluido");
+  }
+  if(select.value === "Em andamento") {
+    row.classList.add("andamento");
+  }
+  if(select.value === "Não iniciado") {
+    row.classList.add("naoiniciado");
+  }
+}
+</script>
+
+</body>
+</html>
